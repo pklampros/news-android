@@ -2,6 +2,7 @@ package de.luhmer.owncloudnewsreader.notification;
 
 import static android.app.Notification.EXTRA_NOTIFICATION_ID;
 import static de.luhmer.owncloudnewsreader.Constants.NOTIFICATION_ACTION_MARK_ALL_AS_READ_STRING;
+import static de.luhmer.owncloudnewsreader.SettingsActivity.CB_SHOW_NOTIFICATION_MARK_ALL_READ_BUTTON;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -300,21 +301,25 @@ public class NextcloudNotificationManager {
             }
             String previewText = TextUtils.join("\n", previewLines);
 
-            Intent markAllAsReadIntent = new Intent(context, NotificationActionReceiver.class);
-            markAllAsReadIntent.setAction(NOTIFICATION_ACTION_MARK_ALL_AS_READ_STRING);
-            markAllAsReadIntent.putExtra(EXTRA_NOTIFICATION_ID, notificationId);
-            PendingIntent markAllAsReadPendingIntent = PendingIntent.getBroadcast(context, 0, markAllAsReadIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_ONE_SHOT);
-
             NotificationCompat.Builder builder =
                     new NotificationCompat.Builder(context, channelId)
                             .setSmallIcon(R.drawable.ic_notification)
                             .setContentTitle(contentTitle)
                             .setStyle(new NotificationCompat.BigTextStyle().bigText(previewText))
                             //.setDefaults(Notification.DEFAULT_ALL)
-                            .addAction(R.drawable.ic_checkbox_white, context.getString(R.string.menu_markAllAsRead), markAllAsReadPendingIntent)
                             .setAutoCancel(true)
                             .setNumber(newItemsCount)
                             .setContentText(contentText);
+
+            // Conditionally add "Mark all as read" action based on user preference
+            boolean showMarkAllReadButton = mPrefs.getBoolean(CB_SHOW_NOTIFICATION_MARK_ALL_READ_BUTTON, true);
+            if (showMarkAllReadButton) {
+                Intent markAllAsReadIntent = new Intent(context, NotificationActionReceiver.class);
+                markAllAsReadIntent.setAction(NOTIFICATION_ACTION_MARK_ALL_AS_READ_STRING);
+                markAllAsReadIntent.putExtra(EXTRA_NOTIFICATION_ID, notificationId);
+                PendingIntent markAllAsReadPendingIntent = PendingIntent.getBroadcast(context, 0, markAllAsReadIntent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_ONE_SHOT);
+                builder.addAction(R.drawable.ic_checkbox_white, context.getString(R.string.menu_markAllAsRead), markAllAsReadPendingIntent);
+            }
 
 
             Intent notificationIntent = new Intent(context, NewsReaderListActivity.class);

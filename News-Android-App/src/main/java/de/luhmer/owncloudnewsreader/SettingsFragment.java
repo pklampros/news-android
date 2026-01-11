@@ -5,6 +5,7 @@ import static de.luhmer.owncloudnewsreader.SettingsActivity.CB_MARK_AS_READ_WHIL
 import static de.luhmer.owncloudnewsreader.SettingsActivity.CB_NAVIGATE_WITH_VOLUME_BUTTONS_STRING;
 import static de.luhmer.owncloudnewsreader.SettingsActivity.CB_OLED_MODE;
 import static de.luhmer.owncloudnewsreader.SettingsActivity.CB_PREF_BACK_OPENS_DRAWER;
+import static de.luhmer.owncloudnewsreader.SettingsActivity.CB_SHOW_NOTIFICATION_MARK_ALL_READ_BUTTON;
 import static de.luhmer.owncloudnewsreader.SettingsActivity.CB_REPORT_ISSUE;
 import static de.luhmer.owncloudnewsreader.SettingsActivity.CB_SHOWONLYUNREAD_STRING;
 import static de.luhmer.owncloudnewsreader.SettingsActivity.CB_SHOW_FAST_ACTIONS;
@@ -242,6 +243,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         bindPreferenceBooleanToValue(prefFrag.findPreference(CB_SHOW_FAST_ACTIONS));
         bindPreferenceBooleanToValue(prefFrag.findPreference(CB_SKIP_DETAILVIEW_AND_OPEN_BROWSER_DIRECTLY_STRING));
         bindPreferenceBooleanToValue(prefFrag.findPreference(CB_PREF_BACK_OPENS_DRAWER));
+        bindPreferenceBooleanToValue(prefFrag.findPreference(CB_SHOW_NOTIFICATION_MARK_ALL_READ_BUTTON));
         bindPreferenceSummaryToValue(prefFrag.findPreference(SP_SORT_ORDER));
         bindPreferenceSummaryToValue(prefFrag.findPreference(SP_SEARCH_IN));
         bindPreferenceSummaryToValue(prefFrag.findPreference(SP_SWIPE_RIGHT_ACTION));
